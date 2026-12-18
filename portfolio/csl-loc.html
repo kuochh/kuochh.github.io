@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compulsory Schooling and Locus of Control: Evidence from China — Chia-Hung Kuo</title>
+<meta name="description" content="China's 1993 push to enforce nine-year schooling raised junior-high completion by 20 percentage points and lowered agreement that success depends on background and luck. With 25 provinces, the usual standard errors find effects that are not there.">
+<meta property="og:title" content="Compulsory Schooling and Locus of Control: Evidence from China — Chia-Hung Kuo">
+<meta property="og:description" content="China's 1993 push to enforce nine-year schooling raised junior-high completion by 20 percentage points and lowered agreement that success depends on background and luck. With 25 provinces, the usual standard errors find effects that are not there.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,400&family=Source+Sans+3:ital,wght@0,300..700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Chia-Hung Kuo</a>
+    <div class="nav-links">
+      <a href="../index.html">About</a>
+      <a href="../portfolio.html" class="on" aria-current="page">Portfolio</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </div>
+</nav>
+<div class="crumb">
+  <div class="wrap">
+    <a href="../portfolio.html">Portfolio</a>
+    <span class="sep">/</span>
+    <span class="here">Compulsory Schooling and Locus of Control</span>
+  </div>
+</div>
+<main>
+<div class="wrap">
+  <div class="doc-head">
+    <div class="kicker">Working paper &nbsp;&middot;&nbsp; December 2026</div>
+    <h1>Compulsory Schooling and Locus of Control: Evidence from China</h1>
+    <p class="doc-sub">Did enforcing nine years of school change what people believe about success, or how they answer survey questions?</p>
+    <div class="tags"><span class="tag">Causal Inference</span><span class="tag">DiD</span><span class="tag">IV</span><span class="tag">Bootstrap</span></div>
+  </div>
+
+  <section class="sec first">
+    <div class="sec-label">01<br>Paper<br>and code</div>
+    <div class="sec-body stack">
+      <a class="linkbox" href="https://github.com/kuochh/csl-loc-replication/raw/main/csl-loc.pdf"><span class="lb-text"><span class="lb-label">Paper (PDF)</span><span class="lb-val plain">Compulsory Schooling and Locus of Control: Evidence from China</span></span><span class="lb-arrow">&darr;</span></a>
+      <a class="linkbox" href="https://github.com/kuochh/csl-loc-replication"><span class="lb-text"><span class="lb-label">Replication code</span><span class="lb-val">github.com/kuochh/csl-loc-replication</span></span><span class="lb-arrow">&rarr;</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-label">02<br>Background</div>
+    <div class="sec-body">
+      <p>Do people think success comes from their own effort, or from things they cannot control, such as family background, connections and luck? This belief, called locus of control, is linked to how much schooling people get, whether they work and what they earn. More educated people tend to credit effort more. But that could be selection: people who already believe effort pays may simply stay in school longer. To find out whether schooling itself changes the belief, I need schooling that changed for reasons unrelated to the person.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-label">03<br>Research<br>questions</div>
+    <div class="sec-body flush">
+      <div class="rows">
+        <div class="row">
+          <span class="dot" aria-hidden="true"></span>
+          <p>Does more schooling change how much people believe success depends on family background, connections and luck?</p>
+        </div>
+        <div class="row">
+          <span class="dot" aria-hidden="true"></span>
+          <p>Does it change whether, and how, people answer these survey questions at all?</p>
+        </div>
+      </div>
+      <p>China's 1986 law made nine years of school compulsory, but provinces set their own pace. In <span class="num">1993</span> the central government gave every county a deadline, inspected every county, and blocked the promotion of county leaders who missed it. That push mattered most where many children had been leaving school early.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-label">04<br>Data and<br>strategy</div>
+    <div class="sec-body tight">
+      <p>China Family Panel Studies (<span class="num">CFPS</span>) 2010: <span class="num">16,248</span> adults born <span class="num">1964-1992</span> in <span class="num">25</span> provinces, who rated ten statements about what determines success. Five credit outside forces (family status, wealth, connections, luck); five credit the person (effort, education, ability).</p>
+      <div class="rows ruled">
+        <div class="row">
+          <span class="dot" aria-hidden="true"></span>
+          <p><strong>Who was exposed:</strong> the share of a person's school years (ages 7-15) that fell in 1993 or later. Zero for people born by 1977, one for people born from 1986.</p>
+        </div>
+        <div class="row">
+          <span class="dot" aria-hidden="true"></span>
+          <p><strong>Where it mattered:</strong> each province's share of older cohorts who had not finished junior high, from the 2000 census. It ranges from <span class="num">0.02</span> (Shanghai) to <span class="num">0.58</span> (Yunnan).</p>
+        </div>
+      </div>
+      <figure class="figbox">
+        <svg class="chart" viewBox="0 0 600 510" role="img" aria-label="Intensity by province: the share of people born 1973 to 1977 who had not finished junior high, from 0.02 in Shanghai to 0.58 in Yunnan.">
+  <line class="grid" x1="112.0" y1="14" x2="112.0" y2="476"></line>
+  <text class="mid" x="112.0" y="492">0.0</text>
+  <line class="grid" x1="186.7" y1="14" x2="186.7" y2="476"></line>
+  <text class="mid" x="186.7" y="492">0.1</text>
+  <line class="grid" x1="261.3" y1="14" x2="261.3" y2="476"></line>
+  <text class="mid" x="261.3" y="492">0.2</text>
+  <line class="grid" x1="336.0" y1="14" x2="336.0" y2="476"></line>
+  <text class="mid" x="336.0" y="492">0.3</text>
+  <line class="grid" x1="410.7" y1="14" x2="410.7" y2="476"></line>
+  <text class="mid" x="410.7" y="492">0.4</text>
+  <line class="grid" x1="485.3" y1="14" x2="485.3" y2="476"></line>
+  <text class="mid" x="485.3" y="492">0.5</text>
+  <line class="grid" x1="560.0" y1="14" x2="560.0" y2="476"></line>
+  <text class="mid" x="560.0" y="492">0.6</text>
+  <text class="lab sm" x="102" y="31">Yunnan</text>
+  <rect class="s1" x="112" y="20" width="429.9" height="14" rx="2"><title>Yunnan: 0.58</title></rect>
+  <text class="val" x="547.9" y="31">0.58</text>
+  <text class="lab sm" x="102" y="49">Guizhou</text>
+  <rect class="s1" x="112" y="38" width="427.6" height="14" rx="2"><title>Guizhou: 0.57</title></rect>
+  <text class="val" x="545.6" y="49">0.57</text>
+  <text class="lab sm" x="102" y="67">Gansu</text>
+  <rect class="s1" x="112" y="56" width="322.2" height="14" rx="2"><title>Gansu: 0.43</title></rect>
+  <text class="lab sm" x="102" y="85">Sichuan</text>
+  <rect class="s1" x="112" y="74" width="266.5" height="14" rx="2"><title>Sichuan: 0.36</title></rect>
+  <text class="lab sm" x="102" y="103">Chongqing</text>
+  <rect class="s1" x="112" y="92" width="264.1" height="14" rx="2"><title>Chongqing: 0.35</title></rect>
+  <text class="lab sm" x="102" y="121">Fujian</text>
+  <rect class="s1" x="112" y="110" width="244.1" height="14" rx="2"><title>Fujian: 0.33</title></rect>
+  <text class="lab sm" x="102" y="139">Jiangxi</text>
+  <rect class="s1" x="112" y="128" width="231.9" height="14" rx="2"><title>Jiangxi: 0.31</title></rect>
+  <text class="lab sm" x="102" y="157">Guangxi</text>
+  <rect class="s1" x="112" y="146" width="225.4" height="14" rx="2"><title>Guangxi: 0.30</title></rect>
+  <text class="lab sm" x="102" y="175">Anhui</text>
+  <rect class="s1" x="112" y="164" width="214.9" height="14" rx="2"><title>Anhui: 0.29</title></rect>
+  <text class="lab sm" x="102" y="193">Shaanxi</text>
+  <rect class="s1" x="112" y="182" width="182.7" height="14" rx="2"><title>Shaanxi: 0.24</title></rect>
+  <text class="lab sm" x="102" y="211">Jilin</text>
+  <rect class="s1" x="112" y="200" width="168.7" height="14" rx="2"><title>Jilin: 0.23</title></rect>
+  <text class="lab sm" x="102" y="229">Hubei</text>
+  <rect class="s1" x="112" y="218" width="166.9" height="14" rx="2"><title>Hubei: 0.22</title></rect>
+  <text class="lab sm" x="102" y="247">Hunan</text>
+  <rect class="s1" x="112" y="236" width="160.7" height="14" rx="2"><title>Hunan: 0.22</title></rect>
+  <text class="lab sm" x="102" y="265">Heilongjiang</text>
+  <rect class="s1" x="112" y="254" width="157.6" height="14" rx="2"><title>Heilongjiang: 0.21</title></rect>
+  <text class="lab sm" x="102" y="283">Zhejiang</text>
+  <rect class="s1" x="112" y="272" width="141.8" height="14" rx="2"><title>Zhejiang: 0.19</title></rect>
+  <text class="lab sm" x="102" y="301">Guangdong</text>
+  <rect class="s1" x="112" y="290" width="133.9" height="14" rx="2"><title>Guangdong: 0.18</title></rect>
+  <text class="lab sm" x="102" y="319">Henan</text>
+  <rect class="s1" x="112" y="308" width="123.9" height="14" rx="2"><title>Henan: 0.17</title></rect>
+  <text class="lab sm" x="102" y="337">Shandong</text>
+  <rect class="s1" x="112" y="326" width="122.2" height="14" rx="2"><title>Shandong: 0.16</title></rect>
+  <text class="lab sm" x="102" y="355">Shanxi</text>
+  <rect class="s1" x="112" y="344" width="121.2" height="14" rx="2"><title>Shanxi: 0.16</title></rect>
+  <text class="lab sm" x="102" y="373">Hebei</text>
+  <rect class="s1" x="112" y="362" width="105.2" height="14" rx="2"><title>Hebei: 0.14</title></rect>
+  <text class="lab sm" x="102" y="391">Liaoning</text>
+  <rect class="s1" x="112" y="380" width="104.5" height="14" rx="2"><title>Liaoning: 0.14</title></rect>
+  <text class="lab sm" x="102" y="409">Tianjin</text>
+  <rect class="s1" x="112" y="398" width="88.1" height="14" rx="2"><title>Tianjin: 0.12</title></rect>
+  <text class="lab sm" x="102" y="427">Jiangsu</text>
+  <rect class="s1" x="112" y="416" width="86.0" height="14" rx="2"><title>Jiangsu: 0.12</title></rect>
+  <text class="lab sm" x="102" y="445">Beijing</text>
+  <rect class="s1" x="112" y="434" width="23.8" height="14" rx="2"><title>Beijing: 0.03</title></rect>
+  <text class="val" x="141.8" y="445">0.03</text>
+  <text class="lab sm" x="102" y="463">Shanghai</text>
+  <rect class="s1" x="112" y="452" width="16.0" height="14" rx="2"><title>Shanghai: 0.02</title></rect>
+  <text class="val" x="134.0" y="463">0.02</text>
+  <text class="axis" x="112" y="508">SHARE WITHOUT JUNIOR HIGH, BORN 1973-77</text>
+</svg>
+        <figcaption class="figcap">Intensity by province. The 1993 push had the most room to raise schooling where this share was high.</figcaption>
+      </figure>
+      <p>The design compares younger and older cohorts across provinces that were behind by different amounts, within the same region. Controls are limited to childhood characteristics, such as parents' education and number of siblings. Nothing measured in 2010, such as marital status or migration, is controlled for, because the policy may have changed it.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-label">05<br>Results</div>
+    <div class="sec-body tight">
+      <p><strong>Schooling.</strong> In an average province, people fully exposed to the policy were about <span class="num">20</span> percentage points more likely to finish junior high.</p>
+      <p class="pull lead-in">Exposed adults agree less that success depends on family background, connections and luck, by <span class="num">0.25</span> standard deviations.</p>
+      <p>The estimate is imprecise. It does not shrink when cohort trends are controlled for, but it is then no longer statistically significant. Agreement that success depends on effort and ability does not change significantly.</p>
+      <figure class="figbox">
+        <svg class="chart" viewBox="0 0 600 330" role="img" aria-label="Estimates in an average province with wild bootstrap 95 percent intervals, without and with cohort-trend controls, for external locus of control and for the number of don't know answers.">
+  <text class="ttl" x="200" y="16">EXTERNAL LOCUS OF CONTROL (SD)</text>
+  <line class="grid" x1="230.0" y1="30" x2="230.0" y2="126"></line>
+  <text class="mid" x="230.0" y="142">−0.8</text>
+  <line class="grid" x1="290.0" y1="30" x2="290.0" y2="126"></line>
+  <text class="mid" x="290.0" y="142">−0.6</text>
+  <line class="grid" x1="350.0" y1="30" x2="350.0" y2="126"></line>
+  <text class="mid" x="350.0" y="142">−0.4</text>
+  <line class="grid" x1="410.0" y1="30" x2="410.0" y2="126"></line>
+  <text class="mid" x="410.0" y="142">−0.2</text>
+  <line class="grid" x1="470.0" y1="30" x2="470.0" y2="126"></line>
+  <text class="mid" x="470.0" y="142">0</text>
+  <line class="grid" x1="530.0" y1="30" x2="530.0" y2="126"></line>
+  <text class="mid" x="530.0" y="142">0.2</text>
+  <line class="zero" x1="470.0" y1="30" x2="470.0" y2="126"></line>
+  <text class="lab" x="186" y="52.5">Main specification</text>
+  <line class="ci1" x1="335.1" y1="48" x2="460.9" y2="48"></line>
+  <circle class="s1" cx="395.9" cy="48" r="5.5"><title>Main specification: −0.25 (95% interval −0.45 to −0.03; wild p-value 0.026)</title></circle>
+  <text class="lab" x="186" y="82.5">+ Intensity trend</text>
+  <line class="ci1" x1="218.7" y1="78" x2="532.3" y2="78"></line>
+  <circle class="s1" cx="368.2" cy="78" r="5.5"><title>+ Intensity trend: −0.34 (95% interval −0.84 to 0.21; wild p-value 0.154)</title></circle>
+  <text class="lab" x="186" y="112.5">+ province trends</text>
+  <line class="ci1" x1="217.7" y1="108" x2="532.5" y2="108"></line>
+  <circle class="s1" cx="367.6" cy="108" r="5.5"><title>+ province trends: −0.34 (95% interval −0.84 to 0.21; wild p-value 0.153)</title></circle>
+  <text class="ttl" x="200" y="172">“DON’T KNOW” ANSWERS (OF 10)</text>
+  <line class="grid" x1="225.7" y1="186" x2="225.7" y2="282"></line>
+  <text class="mid" x="225.7" y="298">−1.2</text>
+  <line class="grid" x1="302.9" y1="186" x2="302.9" y2="282"></line>
+  <text class="mid" x="302.9" y="298">−0.9</text>
+  <line class="grid" x1="380.0" y1="186" x2="380.0" y2="282"></line>
+  <text class="mid" x="380.0" y="298">−0.6</text>
+  <line class="grid" x1="457.1" y1="186" x2="457.1" y2="282"></line>
+  <text class="mid" x="457.1" y="298">−0.3</text>
+  <line class="grid" x1="534.3" y1="186" x2="534.3" y2="282"></line>
+  <text class="mid" x="534.3" y="298">0</text>
+  <line class="zero" x1="534.3" y1="186" x2="534.3" y2="282"></line>
+  <text class="lab" x="186" y="208.5">Main specification</text>
+  <line class="ci1" x1="234.0" y1="204" x2="490.7" y2="204"></line>
+  <circle class="s1" cx="379.9" cy="204" r="5.5"><title>Main specification: −0.60 (95% interval −1.17 to −0.17; wild p-value 0.009)</title></circle>
+  <text class="lab" x="186" y="238.5">+ Intensity trend</text>
+  <line class="ci1" x1="208.4" y1="234" x2="557.6" y2="234"></line>
+  <circle class="s1" cx="390.3" cy="234" r="5.5"><title>+ Intensity trend: −0.56 (95% interval −1.27 to 0.09; wild p-value 0.080)</title></circle>
+  <text class="lab" x="186" y="268.5">+ province trends</text>
+  <line class="ci1" x1="210.1" y1="264" x2="538.4" y2="264"></line>
+  <circle class="s1" cx="383.2" cy="264" r="5.5"><title>+ province trends: −0.59 (95% interval −1.26 to 0.02; wild p-value 0.056)</title></circle>
+</svg>
+        <figcaption class="figcap">Effects in an average province, with wild bootstrap 95% intervals. Adding cohort trends does not shrink either estimate, but the intervals widen.</figcaption>
+      </figure>
+      <p><strong>Fewer "don't know" answers.</strong> Exposed adults answer "don't know" to about <span class="num">0.6</span> fewer of the ten statements. Interviewers recorded why: the answers that disappeared were mostly from people who had not understood the statement. Schooling helps people understand abstract questions and give a view.</p>
+      <figure class="figbox">
+        <svg class="chart" viewBox="0 0 600 330" role="img" aria-label="Change in the number of statements, out of five, given each answer, in an average province: on external statements don't know falls and disagree rises; on internal statements don't know falls and the new answers split between agree and disagree.">
+  <rect class="s1" x="170" y="10" width="12" height="12"></rect>
+  <text class="key" x="188" y="20.5">External statements</text>
+  <rect class="s2" x="370" y="10" width="12" height="12"></rect>
+  <text class="key" x="388" y="20.5">Internal statements</text>
+  <line class="grid" x1="170.0" y1="40" x2="170.0" y2="280"></line>
+  <text class="mid" x="170.0" y="296">−0.4</text>
+  <line class="grid" x1="248.0" y1="40" x2="248.0" y2="280"></line>
+  <text class="mid" x="248.0" y="296">−0.2</text>
+  <line class="grid" x1="326.0" y1="40" x2="326.0" y2="280"></line>
+  <text class="mid" x="326.0" y="296">0</text>
+  <line class="grid" x1="404.0" y1="40" x2="404.0" y2="280"></line>
+  <text class="mid" x="404.0" y="296">0.2</text>
+  <line class="grid" x1="482.0" y1="40" x2="482.0" y2="280"></line>
+  <text class="mid" x="482.0" y="296">0.4</text>
+  <line class="grid" x1="560.0" y1="40" x2="560.0" y2="280"></line>
+  <text class="mid" x="560.0" y="296">0.6</text>
+  <line class="zero" x1="326.0" y1="40" x2="326.0" y2="280"></line>
+  <text class="lab" x="158" y="64">Don’t know</text>
+  <rect class="s1" x="209.6" y="46" width="116.4" height="12"><title>External, don’t know: −0.30</title></rect>
+  <text class="val sm end" x="204.6" y="56">−0.30</text>
+  <rect class="s2" x="210.9" y="60" width="115.1" height="12"><title>Internal, don’t know: −0.30</title></rect>
+  <text class="val sm end" x="205.9" y="70">−0.30</text>
+  <text class="lab" x="158" y="104">Strongly disagree</text>
+  <rect class="s1" x="326.0" y="86" width="3.2" height="12"><title>External, strongly disagree: 0.01</title></rect>
+  <rect class="s2" x="326.0" y="100" width="3.1" height="12"><title>Internal, strongly disagree: 0.01</title></rect>
+  <text class="lab" x="158" y="144">Disagree</text>
+  <rect class="s1" x="326.0" y="126" width="194.3" height="12"><title>External, disagree: 0.50</title></rect>
+  <text class="val sm" x="525.3" y="136">+0.50</text>
+  <rect class="s2" x="326.0" y="140" width="66.7" height="12"><title>Internal, disagree: 0.17</title></rect>
+  <text class="val sm" x="397.7" y="150">+0.17</text>
+  <text class="lab" x="158" y="184">Neither</text>
+  <rect class="s1" x="304.4" y="166" width="21.6" height="12"><title>External, neither: −0.06</title></rect>
+  <rect class="s2" x="304.9" y="180" width="21.1" height="12"><title>Internal, neither: −0.05</title></rect>
+  <text class="lab" x="158" y="224">Agree</text>
+  <rect class="s1" x="311.4" y="206" width="14.6" height="12"><title>External, agree: −0.04</title></rect>
+  <rect class="s2" x="326.0" y="220" width="89.0" height="12"><title>Internal, agree: 0.23</title></rect>
+  <text class="val sm" x="420.0" y="230">+0.23</text>
+  <text class="lab" x="158" y="264">Strongly agree</text>
+  <rect class="s1" x="281.2" y="246" width="44.8" height="12"><title>External, strongly agree: −0.11</title></rect>
+  <rect class="s2" x="303.3" y="260" width="22.7" height="12"><title>Internal, strongly agree: −0.06</title></rect>
+  <text class="axis" x="170" y="318">CHANGE IN STATEMENTS GIVEN EACH ANSWER (OF 5)</text>
+</svg>
+        <figcaption class="figcap">Where the answers went, in an average province. On the external statements, “don’t know” answers were replaced mostly by “disagree”; on the internal statements, by both “agree” and “disagree”.</figcaption>
+      </figure>
+      <p><strong>Beliefs or answering habits?</strong> Exposed adults agree less with both kinds of statement. That is also what a weaker habit of agreeing with whatever is asked would produce. These scales cannot separate the two, and the paper says so.</p>
+    </div>
+  </section>
+
+  <section class="sec last">
+    <div class="sec-label">06<br>Inference</div>
+    <div class="sec-body tight">
+      <p>The policy varies across only <span class="num">25</span> provinces, which act like about <span class="num">10</span> equal-sized groups. A natural choice is to cluster standard errors by province and birth year, the cells in which exposure varies. To test it, I gave each province another province's value at random, <span class="num">1,000</span> times, so there should be little to find.</p>
+      <figure class="figbox">
+        <svg class="chart" viewBox="0 0 600 318" role="img" aria-label="Share of 1,000 placebo draws judged significant at the 5 percent level, by outcome. Clustering by province and birth year: 11 to 63 percent. Wild cluster bootstrap by province: 4 to 7 percent.">
+  <circle class="s1" cx="202" cy="16" r="5.5"></circle>
+  <text class="key" x="214" y="20.5">Clustering by province × birth year</text>
+  <circle class="s2" cx="202" cy="38" r="5.5"></circle>
+  <text class="key" x="214" y="42.5">Wild cluster bootstrap by province</text>
+  <line class="grid" x1="196.0" y1="74" x2="196.0" y2="270"></line>
+  <text class="mid" x="196.0" y="288">0%</text>
+  <line class="grid" x1="247.4" y1="74" x2="247.4" y2="270"></line>
+  <text class="mid" x="247.4" y="288">10%</text>
+  <line class="grid" x1="298.9" y1="74" x2="298.9" y2="270"></line>
+  <text class="mid" x="298.9" y="288">20%</text>
+  <line class="grid" x1="350.3" y1="74" x2="350.3" y2="270"></line>
+  <text class="mid" x="350.3" y="288">30%</text>
+  <line class="grid" x1="401.7" y1="74" x2="401.7" y2="270"></line>
+  <text class="mid" x="401.7" y="288">40%</text>
+  <line class="grid" x1="453.1" y1="74" x2="453.1" y2="270"></line>
+  <text class="mid" x="453.1" y="288">50%</text>
+  <line class="grid" x1="504.6" y1="74" x2="504.6" y2="270"></line>
+  <text class="mid" x="504.6" y="288">60%</text>
+  <line class="grid" x1="556.0" y1="74" x2="556.0" y2="270"></line>
+  <text class="mid" x="556.0" y="288">70%</text>
+  <line class="ref" x1="221.7" y1="64" x2="221.7" y2="270"></line>
+  <text class="val ref-lab" x="227.7" y="72">5% = what it should be</text>
+  <text class="lab lg" x="182" y="103">Completed junior high</text>
+  <line class="link" x1="224.8" y1="98" x2="458.3" y2="98"></line>
+  <circle class="s2" cx="224.8" cy="98" r="6"><title>Completed junior high, wild cluster bootstrap: 5.6%</title></circle>
+  <circle class="s1" cx="458.3" cy="98" r="6"><title>Completed junior high, province × birth year: 51.0%</title></circle>
+  <text class="val md" x="470.3" y="102.5">51%</text>
+  <text class="lab lg" x="182" y="141">Vocabulary test</text>
+  <line class="link" x1="227.4" y1="136" x2="494.8" y2="136"></line>
+  <circle class="s2" cx="227.4" cy="136" r="6"><title>Vocabulary test, wild cluster bootstrap: 6.1%</title></circle>
+  <circle class="s1" cx="494.8" cy="136" r="6"><title>Vocabulary test, province × birth year: 58.1%</title></circle>
+  <text class="val md" x="506.8" y="140.5">58%</text>
+  <text class="lab lg" x="182" y="179">“Don’t know” answers</text>
+  <line class="link" x1="233.5" y1="174" x2="522.1" y2="174"></line>
+  <circle class="s2" cx="233.5" cy="174" r="6"><title>“Don’t know” answers, wild cluster bootstrap: 7.3%</title></circle>
+  <circle class="s1" cx="522.1" cy="174" r="6"><title>“Don’t know” answers, province × birth year: 63.4%</title></circle>
+  <text class="val md" x="534.1" y="178.5">63%</text>
+  <text class="lab lg" x="182" y="217">External locus of control</text>
+  <line class="link" x1="230.5" y1="212" x2="362.6" y2="212"></line>
+  <circle class="s2" cx="230.5" cy="212" r="6"><title>External locus of control, wild cluster bootstrap: 6.7%</title></circle>
+  <circle class="s1" cx="362.6" cy="212" r="6"><title>External locus of control, province × birth year: 32.4%</title></circle>
+  <text class="val md" x="374.6" y="216.5">32%</text>
+  <text class="lab lg" x="182" y="255">Internal locus of control</text>
+  <line class="link" x1="217.1" y1="250" x2="253.6" y2="250"></line>
+  <circle class="s2" cx="217.1" cy="250" r="6"><title>Internal locus of control, wild cluster bootstrap: 4.1%</title></circle>
+  <circle class="s1" cx="253.6" cy="250" r="6"><title>Internal locus of control, province × birth year: 11.2%</title></circle>
+  <text class="val md" x="265.6" y="254.5">11%</text>
+  <text class="axis" x="196" y="312">SHARE OF PLACEBO DRAWS CALLED SIGNIFICANT</text>
+</svg>
+        <figcaption class="figcap">Each draw gives each province another province's value at random and re-estimates the model. A method that works should call about 5% of draws significant. Clustering by province and birth year calls far more; the wild cluster bootstrap stays close to 5%.</figcaption>
+      </figure>
+      <p>The choice changes the conclusions. With clustering by province and birth year, the effects on years of schooling and on a math test have p-values below <span class="num">0.0001</span>. With the wild cluster bootstrap they are <span class="num">0.11</span> and <span class="num">0.13</span>, not significant. The paper uses the more conservative method throughout and reports every check, including the ones that do not help its case.</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="adj" href="ab-testing.html">
+      <span class="pager-dir">&larr; Previous</span>
+      <span class="pager-title">A/B Testing with Uplift Modeling</span>
+    </a>
+    <a class="pager-all" href="../portfolio.html">All projects</a>
+    <a class="adj next" href="adult-child-migration.html">
+      <span class="pager-dir">Next &rarr;</span>
+      <span class="pager-title">Family Structure and Migration</span>
+    </a>
+  </nav>
+</div>
+</main>
+<footer><div class="wrap">&copy; 2026 Chia-Hung Kuo</div></footer>
+</body>
+</html>

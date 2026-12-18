@@ -6,6 +6,7 @@
   --ink:#2a2320; --ink-2:#3b322c; --ink-3:#5f564c;
   --muted:#6f6459; --muted-2:#8a7f72; --faint:#b8ad9d;
   --accent:#a85238; --accent-dark:#8e3617; --accent-soft:#d2a495; --accent-warm:#b98a72;
+  --series-2:#1f6fb4; --chart-link:#c3b7a5; --chart-bg:#fdfbf7;
   --rule:#e3dbcd; --rule-2:#eae2d6; --card-line:#ddd5c8; --btn-line:#cdc2b1;
   --card:rgba(255,253,249,0.72);
   --serif:'Source Serif 4',Georgia,serif;
@@ -139,6 +140,28 @@ strong{font-weight:600}
 /* diagrams */
 .figbox{margin:8px 0;border:1px solid var(--card-line);background:var(--card);padding:20px 20px 16px;overflow-x:auto}
 .figbox svg{width:100%;min-width:560px;height:auto;display:block}
+/* data charts (inline SVG with class="chart"); colors and type come from :root */
+.chart text{font-family:var(--mono);font-size:12px;fill:var(--muted)}
+.chart text.lab{font-family:var(--sans);font-size:14px;fill:var(--ink);text-anchor:end}
+.chart text.val,.chart text.key,.chart text.ttl{fill:var(--ink)}
+.chart text.key{font-size:12.5px}
+.chart text.ttl{letter-spacing:1px}
+.chart text.axis{font-size:11px;fill:var(--muted-2);letter-spacing:1px}
+.chart text.mid{text-anchor:middle}
+.chart text.sm{font-size:11px}
+.chart text.lab.sm{font-size:13px}
+.chart text.lab.lg{font-size:15px}
+.chart text.md{font-size:12.5px}
+.chart text.ref-lab{font-size:11.5px}
+.chart text.end{text-anchor:end}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .zero{stroke:var(--ink);stroke-width:1.2}
+.chart .ref{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 4}
+.chart .link{stroke:var(--chart-link);stroke-width:2}
+.chart .s1{fill:var(--accent)}
+.chart .s2{fill:var(--series-2)}
+.chart .ci1{stroke:var(--accent);stroke-width:2}
+.chart circle{stroke:var(--chart-bg);stroke-width:2}
 .figcap{margin:14px 0 0;font-size:13.5px;line-height:1.62;color:var(--ink-3);font-style:italic;font-family:var(--serif);text-wrap:pretty}
 
 /* prev / next */
