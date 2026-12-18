@@ -94,7 +94,7 @@ strong{font-weight:600}
 .pull.lead-in{margin:12px 0 0}
 
 /* portfolio cards */
-.card-grid{flex:1 1 320px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.card-grid{flex:1 1 320px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
 .card{text-decoration:none;border:1px solid var(--card-line);background:var(--card);padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px}
 .card:hover{border-color:var(--accent-warm)}
 .card-date{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
@@ -136,6 +136,26 @@ strong{font-weight:600}
 .portrait{display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:12px}
 .portrait img{width:288px;max-width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:50%;display:block;border:1px solid var(--card-line)}
 .portrait-cap{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* screenshots inside a page */
+.shot{margin:0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--card-line);cursor:zoom-in;transition:border-color .2s}
+.shot img:hover{border-color:var(--accent-warm)}
+/* enlarged screenshot (asset/zoom.js): grows out of the thumbnail */
+.zoom{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(42,35,32,0);pointer-events:none;transition:background .3s ease;cursor:zoom-out}
+.zoom.on{background:rgba(42,35,32,.82);pointer-events:auto}
+.zoom img{max-width:94vw;max-height:92vh;width:auto;height:auto;opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.zoom.on img{opacity:1}
+@media (prefers-reduced-motion:reduce){.zoom,.zoom img{transition:none}}
+
+/* home page call-to-action buttons */
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+
+/* three-line summary at the top of a project page */
+.summary{margin:0 0 44px;border:1px solid var(--card-line);background:var(--card);padding:18px 22px;display:flex;flex-direction:column;gap:12px}
+.summary div{display:flex;flex-wrap:wrap;gap:4px 18px}
+.summary dt{flex:0 0 150px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-top:3px}
+.summary dd{flex:1 1 300px;margin:0;font-size:15px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
 
 /* diagrams */
 .figbox{margin:8px 0;border:1px solid var(--card-line);background:var(--card);padding:20px 20px 16px;overflow-x:auto}
@@ -180,3 +200,6 @@ strong{font-weight:600}
 
 footer{position:relative;z-index:2;border-top:1px solid var(--rule)}
 footer .wrap{padding:20px clamp(24px,6vw,64px);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* narrow phones: keep the name and the three nav links from touching */
+@media (max-width:440px){.nav .wrap{gap:14px;letter-spacing:.07em}.nav-links{gap:14px}}

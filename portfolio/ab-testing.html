@@ -8,6 +8,13 @@
 <meta property="og:title" content="A/B Testing with Uplift Modeling and Causal Decomposition — Chia-Hung Kuo">
 <meta property="og:description" content="Uplift modeling on a 13.9M-user Criteo RCT. With 96.4% non-compliance, instrumental variables decompose CATE into reachability and responsiveness — two actionable scores per user.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kuochh.github.io/portfolio/ab-testing.html">
+<meta property="og:image" content="https://kuochh.github.io/asset/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../asset/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../asset/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,400&family=Source+Sans+3:ital,wght@0,300..700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -39,6 +46,12 @@
     <div class="doc-meta">Criteo Uplift Dataset &nbsp;&middot;&nbsp; 13.9M Users</div>
     <div class="tags"><span class="tag">Causal Inference</span><span class="tag">A/B Testing</span><span class="tag">Meta-Learners</span><span class="tag">Instrumental Variables</span></div>
   </div>
+
+  <dl class="summary">
+    <div><dt>What I did</dt><dd>Built uplift models for a randomized ad campaign with 13.9M users, where 96.4% of treated users never saw an ad.</dd></div>
+    <div><dt>Methods and tools</dt><dd>Four meta-learners for CATE, and instrumental variables to split CATE into reachability and responsiveness. Live Streamlit app.</dd></div>
+    <div><dt>Result</dt><dd>The X-Learner ranks users well (Qini 0.1753; top decile converts at 5× control). The decomposition gives two scores per user that a bidder can act on, at a 10% cost in ranking performance.</dd></div>
+  </dl>
 
   <section class="sec first">
     <div class="sec-label">01<br>Live<br>demo</div>
@@ -77,9 +90,9 @@
   </section>
 
   <nav class="pager">
-    <a class="adj" href="multi-target-stacking.html">
+    <a class="adj" href="starting-lines.html">
       <span class="pager-dir">&larr; Previous</span>
-      <span class="pager-title">Multi-Target Stacking</span>
+      <span class="pager-title">Starting Lines</span>
     </a>
     <a class="pager-all" href="../portfolio.html">All projects</a>
     <a class="adj next" href="csl-loc.html">
