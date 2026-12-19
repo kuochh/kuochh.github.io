@@ -31,7 +31,7 @@ body::before{
 /* links */
 a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--accent-soft)}
 a:hover{color:var(--accent-dark);text-decoration-thickness:2px;text-decoration-color:var(--accent-dark)}
-a:visited{color:#7b4a3a;text-decoration-color:#c0a29a}
+a:visited{color:var(--accent);text-decoration-color:var(--accent-soft)}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 .wrap{max-width:948px;margin:0 auto;padding:0 clamp(24px,6vw,64px);width:100%}
