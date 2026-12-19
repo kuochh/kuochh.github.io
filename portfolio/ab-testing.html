@@ -50,7 +50,7 @@
   <dl class="summary">
     <div><dt>What I did</dt><dd>Built uplift models for a randomized ad campaign with 13.9M users, where 96.4% of treated users never saw an ad.</dd></div>
     <div><dt>Methods and tools</dt><dd>Four meta-learners for CATE, and instrumental variables to split CATE into reachability and responsiveness. Live Streamlit app.</dd></div>
-    <div><dt>Result</dt><dd>The X-Learner ranks users well (Qini 0.1753; top decile converts at 5× control). The decomposition gives two scores per user that a bidder can act on, at a 10% cost in ranking performance.</dd></div>
+    <div><dt>Result</dt><dd>The X-Learner ranks users well (Qini 0.1753; the top decile's uplift is 6.7× the average). The decomposition gives two scores per user that a bidder can act on, at a 10% cost in ranking performance.</dd></div>
   </dl>
 
   <section class="sec first">
@@ -70,7 +70,7 @@
   <section class="sec">
     <div class="sec-label">03<br>The<br>problem</div>
     <div class="sec-body">
-      <p>Standard uplift models work: four meta-learners estimate Conditional Average Treatment Effect (<span class="num">CATE</span>), and the X-Learner ranks users well (Qini: <span class="num">0.1753</span>, top decile converts at <span class="num">5x</span> control). But with <span class="num">96.4%</span> non-compliance, what is the <span class="num">CATE</span> score actually picking up? A high score could mean the user is easy to reach, or that the user genuinely responds to ads. <span class="num">CATE</span> blends both into one number. The ranking is fixed regardless of whether the business goal is maximizing conversions, minimizing cost per acquisition, or hitting a target ROI.</p>
+      <p>Standard uplift models work: four meta-learners estimate Conditional Average Treatment Effect (<span class="num">CATE</span>), and the X-Learner ranks users well (Qini: <span class="num">0.1753</span>, top-decile uplift <span class="num">6.7x</span> the average). But with <span class="num">96.4%</span> non-compliance, what is the <span class="num">CATE</span> score actually picking up? A high score could mean the user is easy to reach, or that the user genuinely responds to ads. <span class="num">CATE</span> blends both into one number. The ranking is fixed regardless of whether the business goal is maximizing conversions, minimizing cost per acquisition, or hitting a target ROI.</p>
     </div>
   </section>
 
